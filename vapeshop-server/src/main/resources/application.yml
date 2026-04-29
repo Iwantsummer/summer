@@ -1,0 +1,52 @@
+# 数据库配置
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/vapeshop?useSSL=false&serverTimezone=UTC&characterEncoding=utf8&allowPublicKeyRetrieval=true
+    username: root
+    password: Mimajiushi2@
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # JPA 配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  # 国际化
+  messages:
+    basename: i18n/messages
+    encoding: UTF-8
+
+# JWT 配置
+jwt:
+  secret: your-256-bit-secret-key-for-jwt-token-generation-user-tokens
+  expiration: 86400000
+  admin-secret: your-256-bit-secret-key-for-jwt-token-generation-admin-tokens
+  admin-expiration: 86400000
+
+# Google OAuth 配置
+google:
+  client-id: your-google-client-id.apps.googleusercontent.com
+
+# 服务器配置
+server:
+  port: 8080
+
+# 支付配置
+payment:
+  paypal:
+    enabled: true
+    client-id: ${PAYPAL_CLIENT_ID:}
+    client-secret: ${PAYPAL_CLIENT_SECRET:}
+    mode: sandbox
+    return-url: http://localhost:5173/payment/result
+    cancel-url: http://localhost:5173/checkout
+  stripe:
+    enabled: true
+    secret-key: ${STRIPE_SECRET_KEY:}
+    publishable-key: ${STRIPE_PUBLISHABLE_KEY:}
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET:}

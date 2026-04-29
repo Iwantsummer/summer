@@ -1,0 +1,17 @@
+# Logs
+*.log
+frontend.log
+server.log
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+target/

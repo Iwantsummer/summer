@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:vapehongkong.com)",
+      "Bash(curl -s https://vapehongkong.com/en/products/snowplus-dash-4k-puffs-disposal-%e9%b4%a8%e5%98%b4%e7%8d%b8-dash-4000%e5%8f%a3-%e4%b8%80%e6%ac%a1%e6%80%a7%e9%9b%bb%e5%ad%90%e7%85%99/ -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36\")",
+      "Bash(npm run:*)",
+      "Bash(\"D:/MySQL Server 8.0/bin/mysql.exe\" -u root -pMimajiushi2@ -e \"CREATE DATABASE IF NOT EXISTS vapeshop DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080/api/auth/me)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3002/api/auth/me)",
+      "Bash(curl:*)",
+      "WebFetch(domain:minimax-algeng-chat-tts.oss-cn-wulanchabu.aliyuncs.com)",
+      "Bash(export MAVEN_HOME=\"/c/Users/chenweiliang/.m2/wrapper/dists/apache-maven-3.6.3-bin/1iopthnavndlasol9gbrbg6bf2/apache-maven-3.6.3\" export PATH=\"$MAVEN_HOME/bin:$PATH\" __NEW_LINE_62ec1d1866858e3a__ cd D:/projects/v/vapeshop-server mvn clean package -DskipTests)"
+    ]
+  }
+}

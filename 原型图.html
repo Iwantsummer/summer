@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VapeShop - 电子烟电商平台原型</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        /* ========================================
+           简化导航栏
+           ======================================== */
+        .main-header {
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .header-logo .brand-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #409eff;
+            text-decoration: none;
+        }
+
+        .main-menu {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto;
+            padding: 0;
+            list-style: none;
+        }
+
+        .main-menu li {
+            position: relative;
+        }
+
+        .main-menu a {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 10px 16px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .main-menu a:hover,
+        .main-menu li:hover > a {
+            color: #409eff;
+            background: #f5f7fa;
+        }
+
+        .main-menu .badge-hot {
+            background: #FF0000;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: normal;
+        }
+
+        /* 右侧按钮 */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-actions a {
+            color: #666;
+            font-size: 20px;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .header-actions a:hover {
+            color: #409eff;
+        }
+
+        .cart-badge-quantity {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #f56c6c;
+            color: #fff;
+            font-size: 11px;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 用户菜单 */
+        .user-menu {
+            position: relative;
+        }
+
+        .user-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .user-btn:hover {
+            background: #eee;
+        }
+
+        .user-btn .avatar {
+            width: 24px;
+            height: 24px;
+            background: #409eff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 12px;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            min-width: 200px;
+            display: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .user-dropdown.active {
+            display: block;
+        }
+
+        .user-dropdown-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .user-dropdown-item:hover {
+            background: #f5f7fa;
+            color: #409eff;
+        }
+
+        .user-dropdown-divider {
+            height: 1px;
+            background: #eee;
+            margin: 4px 0;
+        }
+
+        /* ========================================
+           按钮样式
+           ======================================== */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #409eff;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #66b1ff;
+            color: #fff;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #409eff;
+            color: #409eff;
+        }
+
+        .btn-outline:hover {
+            background: #409eff;
+            color: #fff;
+        }
+
+        /* ========================================
+           页面容器
+           ======================================== */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========================================
+           首页 - Hero
+           ======================================== */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        .hero .btn {
+            background: #fff;
+            color: #667eea;
+            font-size: 18px;
+            padding: 16px 40px;
+        }
+
+        /* ========================================
+           分类卡片
+           ======================================== */
+        .categories {
+            padding: 60px 0;
+        }
+
+        .categories h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 28px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .category-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            text-decoration: none;
+            color: #333;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+            color: #409eff;
+        }
+
+        .category-card .icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .category-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .category-card p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .category-card .badge-hot {
+            background: #FF0000;
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            margin-left: 8px;
+        }
+
+        /* ========================================
+           产品列表区域
+           ======================================== */
+        .products-section {
+            padding: 40px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: #409eff;
+            border-radius: 2px;
+        }
+
+        /* 产品网格 - 优化布局 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+        }
+
+        /* ========================================
+           产品卡片 - 悬浮动画效果
+           ======================================== */
+        .product-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-decoration: none;
+            color: #333;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        /* 产品图片区域 */
+        .product-card .image-wrapper {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-card .product-icon {
+            font-size: 72px;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-card:hover .product-icon {
+            transform: scale(1.15);
+        }
+
+        /* 悬浮时图片切换效果 */
+        .product-card .product-icon .icon-default,
+        .product-card .product-icon .icon-hover {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.35s ease;
+        }
+
+        .product-card .product-icon .icon-default {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .product-card .product-icon .icon-hover {
+            transform: translate(-50%, -50%) scale(0.5);
+            opacity: 0;
+        }
+
+        .product-card:hover .product-icon .icon-default {
+            transform: translate(-50%, -50%) scale(0.5);
+            opacity: 0;
+        }
+
+        .product-card:hover .product-icon .icon-hover {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        /* 热卖标签 */
+        .product-card .badge-hot {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(255,0,0,0.3);
+            z-index: 2;
+        }
+
+        /* 悬浮时显示的快速操作按钮 */
+        .product-card .quick-actions {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+            padding: 40px 16px 16px;
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover .quick-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quick-actions .btn {
+            flex: 1;
+            padding: 10px 12px;
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
+        .quick-actions .btn-primary {
+            background: #fff;
+            color: #333;
+        }
+
+        .quick-actions .btn-primary:hover {
+            background: #409eff;
+            color: #fff;
+        }
+
+        .quick-actions .btn-outline {
+            background: rgba(255,255,255,0.2);
+            border-color: #fff;
+            color: #fff;
+        }
+
+        .quick-actions .btn-outline:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* 产品信息区域 */
+        .product-card .info {
+            padding: 20px;
+        }
+
+        .product-card .category-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #f0f2f5;
+            color: #666;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover .category-tag {
+            background: #409eff;
+            color: #fff;
+        }
+
+        .product-card .name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            height: 42px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            transition: color 0.3s;
+        }
+
+        .product-card:hover .name {
+            color: #409eff;
+        }
+
+        /* 价格区域 */
+        .product-card .price-wrapper {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .product-card .price {
+            font-size: 22px;
+            font-weight: 800;
+            color: #f56c6c;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover .price {
+            transform: scale(1.05);
+        }
+
+        .product-card .price .currency {
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .product-card .original-price {
+            font-size: 14px;
+            color: #bbb;
+            text-decoration: line-through;
+        }
+
+        /* 库存状态 */
+        .product-card .stock-status {
+            font-size: 12px;
+            color: #67c23a;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .product-card .stock-status.low {
+            color: #e6a23c;
+        }
+
+        .product-card .stock-status.out {
+            color: #f56c6c;
+        }
+
+        .stock-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* 悬浮时的颜色边框效果 */
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #409eff, #764ba2, #667eea);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* ========================================
+           产品详情弹窗
+           ======================================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 16px;
+            width: 1100px;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .product-gallery {
+            width: 50%;
+            background: #f8f8f8;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .gallery-main::before {
+            content: '热卖';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #FF0000;
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .gallery-main .product-icon-large {
+            font-size: 180px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-main:hover .product-icon-large {
+            transform: scale(1.05);
+        }
+
+        .gallery-thumbnails {
+            display: flex;
+            gap: 12px;
+            padding: 20px 40px;
+            background: #fff;
+            border-top: 1px solid #eee;
+        }
+
+        .thumbnail {
+            width: 70px;
+            height: 70px;
+            background: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #409eff;
+        }
+
+        .modal-info {
+            width: 50%;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumb a:hover {
+            color: #409eff;
+        }
+
+        .modal-info h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .product-sku {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        .price-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid #eee;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .modal-info .price {
+            font-size: 36px;
+            font-weight: 800;
+            color: #f56c6c;
+            margin: 0;
+        }
+
+        .price-currency {
+            font-size: 18px;
+            color: #f56c6c;
+            font-weight: 600;
+        }
+
+        .original-price {
+            font-size: 16px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .price-note {
+            font-size: 12px;
+            color: #67c23a;
+            margin-top: 8px;
+        }
+
+        .product-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .product-tag {
+            padding: 4px 12px;
+            background: #ecf5ff;
+            color: #409eff;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .product-tag.stock {
+            background: #e7f7e7;
+            color: #67c23a;
+        }
+
+        .modal-info .description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .product-specs {
+            background: #fafafa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .product-specs h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .specs-table {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 10px;
+        }
+
+        .specs-table .label {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .specs-table .value {
+            color: #333;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .actions-section {
+            margin-top: auto;
+            padding-top: 24px;
+            border-top: 1px solid #eee;
+        }
+
+        .quantity-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .quantity-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .quantity-control button {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: #f5f5f5;
+            cursor: pointer;
+            font-size: 18px;
+            color: #666;
+            transition: all 0.2s;
+        }
+
+        .quantity-control button:hover {
+            background: #409eff;
+            color: #fff;
+        }
+
+        .quantity-control input {
+            width: 60px;
+            height: 44px;
+            text-align: center;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 18px 24px;
+            background: linear-gradient(135deg, #409eff 0%, #337ecc 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(64, 158, 255, 0.3);
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(64, 158, 255, 0.4);
+            background: linear-gradient(135deg, #66b1ff 0%, #409eff 100%);
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            background: rgba(0,0,0,0.08);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            color: #666;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            background: rgba(0,0,0,0.15);
+            color: #333;
+        }
+
+        /* ========================================
+           移动端底部导航
+           ======================================== */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #fff;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 998;
+            padding: 8px 0;
+            padding-bottom: calc(8px + env(safe-area-inset-bottom));
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 8px 4px;
+            color: #999;
+            text-decoration: none;
+            font-size: 10px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .mobile-nav-item.active {
+            color: #409eff;
+        }
+
+        .mobile-nav-item .nav-icon {
+            font-size: 20px;
+        }
+
+        /* ========================================
+           移动端适配
+           ======================================== */
+        @media screen and (max-width: 768px) {
+            * {
+                -webkit-tap-highlight-color: transparent;
+            }
+
+            html {
+                font-size: 14px;
+            }
+
+            body {
+                background: #f5f7fa;
+            }
+
+            .main-header {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 1000;
+            }
+
+            .header-content {
+                padding: 12px 16px;
+            }
+
+            .header-logo .brand-text {
+                font-size: 18px;
+            }
+
+            .main-menu {
+                display: none;
+            }
+
+            .header-actions {
+                gap: 12px;
+            }
+
+            .mobile-nav {
+                display: flex;
+            }
+
+            .page {
+                padding-top: 0;
+                display: none !important;
+            }
+
+            .page.active {
+                display: block !important;
+            }
+
+            #page-home {
+                padding-top: 0;
+            }
+
+            .hero {
+                padding: 120px 20px 40px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .hero .btn {
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .category-card {
+                padding: 20px 12px;
+            }
+
+            .category-card .icon {
+                font-size: 40px;
+            }
+
+            .category-card h3 {
+                font-size: 14px;
+            }
+
+            .category-card p {
+                font-size: 11px;
+            }
+
+            /* 产品网格 - 移动端 */
+            .products-section {
+                padding: 16px 0;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                margin-bottom: 16px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .product-card .image-wrapper {
+                height: 140px;
+            }
+
+            .product-card .product-icon {
+                font-size: 48px;
+            }
+
+            .product-card .info {
+                padding: 12px;
+            }
+
+            .product-card .name {
+                font-size: 13px;
+                height: 36px;
+            }
+
+            .product-card .price {
+                font-size: 18px;
+            }
+
+            .product-card .quick-actions {
+                display: none;
+            }
+
+            .product-card::before {
+                display: none;
+            }
+
+            .modal-content {
+                width: 100%;
+                height: 100%;
+                max-height: 100vh;
+                border-radius: 0;
+                flex-direction: column;
+                overflow-y: auto;
+            }
+
+            .product-gallery {
+                width: 100%;
+                height: 300px;
+            }
+
+            .gallery-main {
+                padding: 20px;
+            }
+
+            .gallery-main .product-icon-large {
+                font-size: 120px;
+            }
+
+            .gallery-thumbnails {
+                padding: 12px 16px;
+                overflow-x: auto;
+                gap: 8px;
+            }
+
+            .thumbnail {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                flex-shrink: 0;
+            }
+
+            .modal-info {
+                width: 100%;
+                padding: 20px 16px;
+                padding-bottom: 100px;
+            }
+
+            .modal-info h2 {
+                font-size: 20px;
+            }
+
+            .modal-info .price {
+                font-size: 28px;
+            }
+
+            .actions-section {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: #fff;
+                padding: 12px 16px;
+                padding-bottom: calc(12px + env(safe-area-inset-bottom));
+                box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+                border-top: 1px solid #eee;
+            }
+
+            .add-to-cart-btn {
+                padding: 14px 20px;
+            }
+
+            .product-meta {
+                display: none;
+            }
+
+            .close-btn {
+                top: 10px;
+                right: 10px;
+                width: 36px;
+                height: 36px;
+                background: rgba(0,0,0,0.5);
+                color: #fff;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-nav {
+                display: none !important;
+            }
+        }
+
+        /* 安全区域 */
+        @supports (padding-top: env(safe-area-inset-top)) {
+            .mobile-nav {
+                padding-top: calc(8px + env(safe-area-inset-top));
+            }
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #fff;
+            padding: 24px 0;
+            text-align: center;
+            color: #999;
+            margin-top: 60px;
+            border-top: 1px solid #eee;
+        }
+
+        /* ========================================
+           产品详情页 - 完整页面
+           ======================================== */
+        .product-detail-page {
+            padding: 40px 0;
+        }
+
+        /* 面包屑 */
+        .breadcrumb-nav {
+            background: #fff;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 0;
+        }
+
+        .breadcrumb-nav .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #999;
+            margin: 0;
+        }
+
+        .breadcrumb-nav .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .breadcrumb-nav .breadcrumb a:hover {
+            color: #409eff;
+        }
+
+        /* 产品详情主区域 */
+        .product-detail-main {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        /* 图片画廊 */
+        .product-gallery-detail {
+            position: relative;
+        }
+
+        .main-image-box {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .main-image-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .main-image-box .badge-hot {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(255,0,0,0.3);
+        }
+
+        .main-image-box .zoom-hint {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .thumbnails-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .thumbnails-row .thumbnail {
+            width: 80px;
+            height: 80px;
+            background: #f5f7fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            overflow: hidden;
+        }
+
+        .thumbnails-row .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnails-row .thumbnail:hover,
+        .thumbnails-row .thumbnail.active {
+            border-color: #409eff;
+        }
+
+        /* 产品信息 */
+        .product-info-detail .product-brand {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .product-info-detail .product-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .product-info-detail .product-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* 价格区域 */
+        .price-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #fff 100%);
+            border: 1px solid #fde8e8;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .price-box .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .price-box .current-price {
+            font-size: 36px;
+            font-weight: 800;
+            color: #f56c6c;
+        }
+
+        .price-box .current-price .currency {
+            font-size: 20px;
+        }
+
+        .price-box .original-price {
+            font-size: 18px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .price-box .discount-badge {
+            background: #f56c6c;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .price-box .price-note {
+            font-size: 13px;
+            color: #67c23a;
+            margin-top: 8px;
+        }
+
+        /* 口味选择 */
+        .flavor-section {
+            margin-bottom: 24px;
+        }
+
+        .flavor-section .section-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .flavor-section .selected-value {
+            color: #666;
+            font-weight: normal;
+        }
+
+        .flavor-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .flavor-btn {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            text-align: center;
+            transition: all 0.2s;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .flavor-btn:hover {
+            border-color: #409eff;
+            color: #409eff;
+        }
+
+        .flavor-btn.active {
+            border-color: #409eff;
+            background: #409eff;
+            color: #fff;
+        }
+
+        .flavor-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #f5f5f5;
+        }
+
+        /* 规格参数 */
+        .specs-section {
+            background: #fafafa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .spec-item .spec-icon {
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .spec-item .spec-content .spec-label {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .spec-item .spec-content .spec-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* 特性标签 */
+        .features-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .feature-tag {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: #f0f9ff;
+            color: #409eff;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* 数量选择 */
+        .quantity-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .quantity-section .section-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .quantity-control button {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: #f5f5f5;
+            cursor: pointer;
+            font-size: 18px;
+            color: #666;
+            transition: all 0.2s;
+        }
+
+        .quantity-control button:hover {
+            background: #409eff;
+            color: #fff;
+        }
+
+        .quantity-control input {
+            width: 60px;
+            height: 44px;
+            text-align: center;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .stock-info {
+            font-size: 14px;
+            color: #67c23a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* 操作按钮 */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .btn-add-cart {
+            flex: 1;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, #f56c6c 0%, #e64a4a 100%);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(245, 108, 108, 0.3);
+        }
+
+        .btn-add-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 108, 108, 0.4);
+        }
+
+        .btn-buy-now {
+            flex: 1;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, #409eff 0%, #337ecc 100%);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(64, 158, 255, 0.3);
+        }
+
+        .btn-buy-now:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(64, 158, 255, 0.4);
+        }
+
+        /* 服务保障 */
+        .service-badges {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+        }
+
+        .service-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .service-badge i {
+            font-size: 18px;
+            color: #67c23a;
+        }
+
+        /* 产品描述 */
+        .product-description-box {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 24px;
+        }
+
+        .description-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .description-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: #409eff;
+            border-radius: 2px;
+        }
+
+        .description-content {
+            line-height: 1.8;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .description-content p {
+            margin-bottom: 16px;
+        }
+
+        .description-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .feature-item .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: #fff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .feature-item .feature-text h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .feature-item .feature-text p {
+            font-size: 13px;
+            color: #999;
+            margin: 0;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .product-detail-main {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .product-info-detail .product-title {
+                font-size: 22px;
+            }
+
+            .price-box .current-price {
+                font-size: 28px;
+            }
+
+            .flavor-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .service-badges {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .description-features {
+                grid-template-columns: 1fr;
+            }
+
+            .product-description-box {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 主导航栏 -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-logo">
+                    <a href="#" class="brand-text" onclick="showPage('home')">VapeShop</a>
+                </div>
+
+                <ul class="main-menu">
+                    <li>
+                        <a href="#" onclick="showPage('products')">所有商品</a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            一次性小烟 <span class="badge-hot">热卖</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">5代6代通用烟弹</a>
+                    </li>
+                    <li>
+                        <a href="#">5代6代通配烟杆</a>
+                    </li>
+                    <li>
+                        <a href="#">积木系列</a>
+                    </li>
+                    <li>
+                        <a href="#">特价优惠</a>
+                    </li>
+                </ul>
+
+                <div class="header-actions">
+                    <a href="#"><i class="bi bi-search"></i></a>
+                    <a href="#" class="position-relative" onclick="showPage('cart')">
+                        <i class="bi bi-cart3"></i>
+                        <span class="cart-badge-quantity" id="cartBadge">3</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 移动端底部导航 -->
+    <nav class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-item active" onclick="mobileNavTo('home')">
+            <span class="nav-icon"><i class="bi bi-house"></i></span>
+            <span>首页</span>
+        </div>
+        <div class="mobile-nav-item" onclick="mobileNavTo('products')">
+            <span class="nav-icon"><i class="bi bi-grid"></i></span>
+            <span>产品</span>
+        </div>
+        <div class="mobile-nav-item" onclick="mobileNavTo('cart')">
+            <span class="nav-icon"><i class="bi bi-cart3"></i></span>
+            <span>购物车</span>
+        </div>
+        <div class="mobile-nav-item" onclick="mobileNavTo('orders')">
+            <span class="nav-icon"><i class="bi bi-receipt"></i></span>
+            <span>订单</span>
+        </div>
+        <div class="mobile-nav-item" onclick="mobileNavTo('account')">
+            <span class="nav-icon"><i class="bi bi-person"></i></span>
+            <span>账户</span>
+        </div>
+    </nav>
+
+    <!-- 首页 -->
+    <div class="page active" id="page-home">
+        <section class="hero">
+            <div class="container">
+                <h1>探索电子烟产品</h1>
+                <p>为各种风格的用户提供优质的电子烟产品</p>
+                <button class="btn" onclick="showPage('products')">立即选购</button>
+            </div>
+        </section>
+
+        <section class="categories">
+            <div class="container">
+                <h2>产品分类</h2>
+                <div class="category-grid">
+                    <a href="#" class="category-card" onclick="showPage('products')">
+                        <div class="icon">🍭</div>
+                        <h3>一次性小烟 <span class="badge-hot">热卖</span></h3>
+                        <p>一次性雾化器</p>
+                    </a>
+                    <a href="#" class="category-card" onclick="showPage('products')">
+                        <div class="icon">💨</div>
+                        <h3>烟弹</h3>
+                        <p>5代6代通用</p>
+                    </a>
+                    <a href="#" class="category-card" onclick="showPage('products')">
+                        <div class="icon">⚡</div>
+                        <h3>烟杆</h3>
+                        <p>设备主体</p>
+                    </a>
+                    <a href="#" class="category-card" onclick="showPage('products')">
+                        <div class="icon">🧱</div>
+                        <h3>积木系列</h3>
+                        <p>雪茄积木弹</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 产品列表区域 -->
+        <section class="products-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">热门商品</h2>
+                </div>
+                <div class="product-grid" id="homeProductGrid">
+                    <!-- Products will be rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <p>© 2024 VapeShop. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 商品列表页 -->
+    <div class="page" id="page-products">
+        <div class="container">
+            <section class="products-section" style="padding-top: 40px;">
+                <div class="section-header">
+                    <h2 class="section-title">所有商品</h2>
+                </div>
+                <div class="product-grid" id="productGrid">
+                    <!-- Products will be rendered by JS -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- 产品详情页 -->
+    <div class="page" id="page-product-detail">
+        <div class="container">
+            <!-- 面包屑 -->
+            <nav class="breadcrumb-nav">
+                <div class="breadcrumb">
+                    <a href="#" onclick="showPage('home')">首页</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <a href="#" onclick="showPage('products')">一次性小烟</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <span>雪加大板砖</span>
+                </div>
+            </nav>
+
+            <!-- 产品详情主区域 -->
+            <div class="product-detail-main">
+                <!-- 图片画廊 -->
+                <div class="product-gallery-detail">
+                    <div class="main-image-box">
+                        <span class="badge-hot">热卖</span>
+                        <img src="https://t-vape.com/cdn/shop/files/034ab66248a18c31d9721ebd3c8d1318.webp?v=1741603357" alt="雪加大板砖" id="detailMainImg">
+                        <div class="zoom-hint">
+                            <i class="bi bi-zoom-in"></i>
+                            点击放大
+                        </div>
+                    </div>
+                    <div class="thumbnails-row">
+                        <div class="thumbnail active" onclick="selectDetailImage(this, 'https://t-vape.com/cdn/shop/files/034ab66248a18c31d9721ebd3c8d1318.webp?v=1741603357')">
+                            <img src="https://t-vape.com/cdn/shop/files/034ab66248a18c31d9721ebd3c8d1318.webp?v=1741603357" alt="缩略图1">
+                        </div>
+                        <div class="thumbnail" onclick="selectDetailImage(this, 'https://t-vape.com/cdn/shop/files/034ab66248a18c31d9721ebd3c8d1318.webp?v=1741603357')">
+                            <img src="https://t-vape.com/cdn/shop/files/034ab66248a18c31d9721ebd3c8d1318.webp?v=1741603357" alt="缩略图2">
+                        </div>
+                        <div class="thumbnail" onclick="selectDetailImage(this, 'https://t-vape.com/cdn/shop/files/034ab66248a18c31d9721ebd3c8d1318.webp?v=1741603357')">
+                            <img src="https://t-vape.com/cdn/shop/files/034ab66248a18c31d9721ebd3c8d1318.webp?v=1741603357" alt="缩略图3">
+                        </div>
+                        <div class="thumbnail" onclick="selectDetailImage(this, 'https://t-vape.com/cdn/shop/files/034ab66248a18c31d9721ebd3c8d1318.webp?v=1741603357')">
+                            <img src="https://t-vape.com/cdn/shop/files/034ab66248a18c31d9721ebd3c8d1318.webp?v=1741603357" alt="缩略图4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品信息 -->
+                <div class="product-info-detail">
+                    <div class="product-brand">悦刻全球直邮</div>
+                    <h1 class="product-title" id="detailTitle">正品雪加大板砖海外版 SnowPlus Hammer 10000口 一次性电子烟(16ml)</h1>
+                    <p class="product-subtitle">雪加大板砖是雪加一次性系列经典款，因其紧凑的金属架构，平滑的外观，大烟油容量被冠以"板砖"的称谓</p>
+
+                    <!-- 价格 -->
+                    <div class="price-box">
+                        <div class="price-row">
+                            <span class="current-price"><span class="currency">¥</span><span id="detailPrice">139</span></span>
+                            <span class="original-price" id="detailOriginalPrice">¥199</span>
+                            <span class="discount-badge">省 ¥60</span>
+                        </div>
+                        <div class="price-note">
+                            <i class="bi bi-tag"></i> 此价格为限时特惠价
+                        </div>
+                    </div>
+
+                    <!-- 口味选择 -->
+                    <div class="flavor-section">
+                        <div class="section-label">
+                            口味选择 <span class="selected-value" id="detailSelectedFlavor">- 可乐冰</span>
+                        </div>
+                        <div class="flavor-grid" id="detailFlavorGrid">
+                            <!-- Flavors will be rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- 规格参数 -->
+                    <div class="specs-section">
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <div class="spec-icon">💨</div>
+                                <div class="spec-content">
+                                    <div class="spec-label">口数</div>
+                                    <div class="spec-value">10000 口</div>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-icon">🧪</div>
+                                <div class="spec-content">
+                                    <div class="spec-label">烟油容量</div>
+                                    <div class="spec-value">16ml</div>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-icon">⚡</div>
+                                <div class="spec-content">
+                                    <div class="spec-label">电池容量</div>
+                                    <div class="spec-value">1400mAh</div>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-icon">🔥</div>
+                                <div class="spec-content">
+                                    <div class="spec-label">尼古丁</div>
+                                    <div class="spec-value">5% (50mg)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 特性标签 -->
+                    <div class="features-row">
+                        <div class="feature-tag"><i class="bi bi-shield-check"></i> 正品保证</div>
+                        <div class="feature-tag"><i class="bi bi-truck"></i> 全球直邮</div>
+                        <div class="feature-tag"><i class="bi bi-arrow-repeat"></i> 30天退换</div>
+                        <div class="feature-tag"><i class="bi bi-lock"></i> 隐私发货</div>
+                    </div>
+
+                    <!-- 数量选择 -->
+                    <div class="quantity-section">
+                        <span class="section-label">数量</span>
+                        <div class="quantity-control">
+                            <button onclick="changeDetailQuantity(-1)">−</button>
+                            <input type="number" id="detailQuantityInput" value="1" min="1" max="99">
+                            <button onclick="changeDetailQuantity(1)">+</button>
+                        </div>
+                        <div class="stock-info">
+                            <i class="bi bi-check-circle-fill"></i>
+                            库存充足
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="action-buttons">
+                        <button class="btn-add-cart" onclick="addToCartDetail()">
+                            <i class="bi bi-cart3"></i> 加入购物车
+                        </button>
+                        <button class="btn-buy-now" onclick="buyNowDetail()">
+                            <i class="bi bi-lightning"></i> 立即购买
+                        </button>
+                    </div>
+
+                    <!-- 服务保障 -->
+                    <div class="service-badges">
+                        <div class="service-badge">
+                            <i class="bi bi-check-circle"></i>
+                            100% 正品
+                        </div>
+                        <div class="service-badge">
+                            <i class="bi bi-check-circle"></i>
+                            24小时发货
+                        </div>
+                        <div class="service-badge">
+                            <i class="bi bi-check-circle"></i>
+                            7天无理由
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品描述 -->
+            <div class="product-description-box">
+                <h2 class="description-title">产品描述</h2>
+                <div class="description-content">
+                    <p>大板砖是雪加一次性系列经典款，因其紧凑的金属架构，平滑的外观，大烟油容量被冠以"板砖"的称谓。它采用尖端陶瓷雾化器，无吸油棉结构。这种防漏技术可以让您抽吸数量提高50%以上。</p>
+                    <p>产品外观时尚绚丽，透明的储液罐可以清晰定位电子烟油量。其独创的 Flavor-Lock™ 技术可确保超过 95% 的风味一致性，提供始终正宗的顺滑口感，确保每次抽吸时都能产生浓郁的天然风味和超级云雾。</p>
+
+                    <div class="description-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">🔬</div>
+                            <div class="feature-text">
+                                <h4>陶瓷雾化技术</h4>
+                                <p>采用尖端陶瓷雾化器，无吸油棉结构</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">💧</div>
+                            <div class="feature-text">
+                                <h4>防漏技术</h4>
+                                <p>抽吸数量提高50%以上</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🌈</div>
+                            <div class="feature-text">
+                                <h4>Flavor-Lock™</h4>
+                                <p>95%风味一致性</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">☁️</div>
+                            <div class="feature-text">
+                                <h4>超级云雾</h4>
+                                <p>浓郁天然风味</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 产品详情弹窗 -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="product-gallery">
+                <div class="gallery-main">
+                    <div class="product-icon-large" id="modalImage">🍭</div>
+                </div>
+                <div class="gallery-thumbnails">
+                    <div class="thumbnail active" onclick="selectThumbnail(this)">🍭</div>
+                    <div class="thumbnail" onclick="selectThumbnail(this)">🌿</div>
+                    <div class="thumbnail" onclick="selectThumbnail(this)">❄️</div>
+                    <div class="thumbnail" onclick="selectThumbnail(this)">📦</div>
+                </div>
+            </div>
+
+            <div class="modal-info">
+                <div class="breadcrumb">
+                    <a href="#">首页</a> <span>/</span>
+                    <a href="#">产品</a> <span>/</span>
+                    <span id="modalCategory">一次性小烟</span>
+                </div>
+
+                <h2 id="modalName">冰熊薄荷味一次性小烟</h2>
+                <div class="product-sku">SKU: SP-001</div>
+
+                <div class="price-section">
+                    <div class="price-row">
+                        <span class="price-currency">¥</span>
+                        <span class="price" id="modalPrice">199.00</span>
+                    </div>
+                    <div class="original-price">¥299.00</div>
+                    <div class="price-note">🔥 限时特惠 · 节省 ¥100.00</div>
+                </div>
+
+                <div class="product-tags">
+                    <span class="product-tag" id="modalCategoryTag">一次性小烟</span>
+                    <span class="product-tag">一次性</span>
+                    <span class="product-tag stock" id="modalStockTag">有货</span>
+                </div>
+
+                <p class="description" id="modalDesc">
+                    冰熊品牌一次性电子烟，薄荷清凉口味，5%尼古丁含量，20000口超长续航，轻松便捷的使用体验。
+                </p>
+
+                <div class="product-specs">
+                    <h4><i class="bi bi-info-circle"></i> 产品规格</h4>
+                    <div class="specs-table">
+                        <span class="label">口味</span>
+                        <span class="value" id="modalFlavor">薄荷清凉</span>
+                        <span class="label">尼古丁</span>
+                        <span class="value" id="modalNicotine">5% (50mg)</span>
+                        <span class="label">口数</span>
+                        <span class="value" id="modalPuffs">20000 口</span>
+                        <span class="label">电池</span>
+                        <span class="value">1400mAh</span>
+                        <span class="label">烟油</span>
+                        <span class="value">50ml</span>
+                    </div>
+                </div>
+
+                <div class="actions-section">
+                    <div class="quantity-row">
+                        <span class="quantity-label">数量</span>
+                        <div class="quantity-control">
+                            <button onclick="changeQuantity(-1)">−</button>
+                            <input type="number" id="quantityInput" value="1" min="1" max="100">
+                            <button onclick="changeQuantity(1)">+</button>
+                        </div>
+                        <span class="product-tag stock" style="margin-left: auto;">库存: <span id="modalStock">100</span></span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCartFromModal()">
+                        <i class="bi bi-cart3"></i> 加入购物车
+                    </button>
+                    <div class="product-meta">
+                        <span><i class="bi bi-truck"></i> 订单满¥199免运费</span>
+                        <span><i class="bi bi-arrow-repeat"></i> 30天无理由退换</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="close-btn" onclick="closeModal('productModal')">✕</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 示例数据
+        const products = [
+            { id: 1, name: '冰熊薄荷味一次性小烟 20000口', category: 'disposable', categoryName: '一次性小烟', price: 199.00, originalPrice: 299.00, stock: 100, desc: '冰熊品牌一次性电子烟，薄荷清凉口味，5%尼古丁含量，20000口超长续航。', icon: '🍭', hoverIcon: '🌿', isHot: true },
+            { id: 2, name: '冰熊芒果味一次性小烟', category: 'disposable', categoryName: '一次性小烟', price: 199.00, originalPrice: 299.00, stock: 80, desc: '冰熊品牌一次性电子烟，芒果甜蜜口味，5%尼古丁含量。', icon: '🍭', hoverIcon: '🥭', isHot: true },
+            { id: 3, name: '悦刻5代6代通用烟弹 经典烟草', category: 'pods', categoryName: '烟弹', price: 129.00, originalPrice: 159.00, stock: 50, desc: '悦刻品牌烟弹，经典烟草口味，3%尼古丁含量。', icon: '💨', hoverIcon: '🌿', isHot: false },
+            { id: 4, name: '悦刻5代6代通用烟弹 清新薄荷', category: 'pods', categoryName: '烟弹', price: 129.00, originalPrice: 159.00, stock: 60, desc: '悦刻品牌烟弹，清新薄荷口味，3%尼古丁含量。', icon: '💨', hoverIcon: '❄️', isHot: false },
+            { id: 5, name: 'SONG菘电子烟杆 黑色旗舰版', category: 'devices', categoryName: '烟杆', price: 259.00, originalPrice: 299.00, stock: 30, desc: 'SONG菘品牌烟杆，经典黑色款式，1400mAh电池。', icon: '⚡', hoverIcon: '🔋', isHot: false },
+            { id: 6, name: '雪茄积木弹 原味经典款', category: 'block', categoryName: '积木系列', price: 299.00, originalPrice: 399.00, stock: 40, desc: '雪茄积木弹，原味口感，独特设计。', icon: '🧱', hoverIcon: '💼', isHot: false },
+            { id: 7, name: '飞雾COFTY一次性 混合水果', category: 'disposable', categoryName: '一次性小烟', price: 149.00, originalPrice: 199.00, stock: 150, desc: '飞雾COFTY一次性电子烟，混合水果口味。', icon: '🍭', hoverIcon: '🍓', isHot: false },
+            { id: 8, name: '鸭嘴兽雪茄 浓郁烟草口味', category: 'block', categoryName: '积木系列', price: 399.00, originalPrice: 499.00, stock: 25, desc: '鸭嘴兽雪茄，浓郁烟草口味，高端享受。', icon: '🧱', hoverIcon: '💼', isHot: true },
+            { id: 9, name: 'RELX Infinity Pod Pro 2', category: 'devices', categoryName: '烟杆', price: 329.00, originalPrice: 399.00, stock: 45, desc: 'RELX旗舰款烟杆，智能调压，超长续航。', icon: '⚡', hoverIcon: '🎯', isHot: true },
+            { id: 10, name: '冰熊西瓜味一次性小烟', category: 'disposable', categoryName: '一次性小烟', price: 179.00, originalPrice: 229.00, stock: 120, desc: '冰熊品牌一次性电子烟，西瓜清凉口味。', icon: '🍭', hoverIcon: '🍉', isHot: false },
+        ];
+
+        const cart = [];
+
+        let currentProduct = null;
+
+        // 渲染产品卡片
+        function renderProductCard(p) {
+            const stockClass = p.stock > 20 ? '' : (p.stock > 0 ? 'low' : 'out');
+            const stockText = p.stock > 20 ? '有货' : (p.stock > 0 ? '库存紧张' : '缺货');
+            const hoverIcon = p.hoverIcon || p.icon;
+
+            return `
+                <div class="product-card" onclick="showProductDetail(${p.id})" data-product-id="${p.id}">
+                    <div class="image-wrapper">
+                        ${p.isHot ? '<span class="badge-hot">热卖</span>' : ''}
+                        <div class="product-icon">
+                            <span class="icon-default">${p.icon}</span>
+                            <span class="icon-hover">${hoverIcon}</span>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); quickAddToCart(${p.id})">
+                                <i class="bi bi-cart3"></i> 加购
+                            </button>
+                            <button class="btn btn-outline" onclick="event.stopPropagation(); quickView(${p.id})">
+                                <i class="bi bi-eye"></i> 详情
+                            </button>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <span class="category-tag">${p.categoryName}</span>
+                        <div class="name">${p.name}</div>
+                        <div class="price-wrapper">
+                            <span class="price"><span class="currency">¥</span>${p.price.toFixed(2)}</span>
+                            ${p.originalPrice > p.price ? `<span class="original-price">¥${p.originalPrice.toFixed(2)}</span>` : ''}
+                        </div>
+                        <div class="stock-status ${stockClass}">
+                            <span class="stock-dot"></span>
+                            ${stockText}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 渲染产品列表
+        function renderProducts(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = products.map(p => renderProductCard(p)).join('');
+        }
+
+        // 页面切换
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${page}`).classList.add('active');
+            window.scrollTo(0, 0);
+
+            if (page === 'products') {
+                renderProducts('productGrid');
+            }
+        }
+
+        // 移动端底部导航
+        function mobileNavTo(page) {
+            showPage(page);
+        }
+
+        // 产品详情
+        // 产品详情 - 跳转到详情页
+        function showProductDetail(id) {
+            showPage('product-detail');
+        }
+
+        // 产品详情弹窗
+        function showProductModal(id) {
+            currentProduct = products.find(p => p.id === id);
+            const p = currentProduct;
+
+            document.getElementById('modalImage').textContent = p.icon;
+            document.getElementById('modalCategory').textContent = p.categoryName;
+            document.getElementById('modalCategoryTag').textContent = p.categoryName;
+            document.getElementById('modalName').textContent = p.name;
+            document.getElementById('modalPrice').textContent = p.price.toFixed(2);
+            document.getElementById('modalStock').textContent = p.stock;
+            document.getElementById('modalDesc').textContent = p.desc;
+
+            const stockTag = document.getElementById('modalStockTag');
+            if (p.stock > 20) {
+                stockTag.textContent = '有货';
+                stockTag.className = 'product-tag stock';
+            } else if (p.stock > 0) {
+                stockTag.textContent = '库存紧张';
+                stockTag.className = 'product-tag stock';
+            } else {
+                stockTag.textContent = '缺货';
+                stockTag.className = 'product-tag stock';
+            }
+
+            if (p.category === 'disposable') {
+                document.getElementById('modalFlavor').textContent = '薄荷清凉';
+                document.getElementById('modalNicotine').textContent = '5% (50mg)';
+                document.getElementById('modalPuffs').textContent = '20000 口';
+            }
+
+            document.getElementById('quantityInput').value = 1;
+
+            document.getElementById('productModal').classList.add('active');
+        }
+
+
+        function quickView(id) {
+            showProductModal(id);
+        }
+
+        function changeQuantity(delta) {
+            const input = document.getElementById('quantityInput');
+            let val = parseInt(input.value) + delta;
+            const maxStock = parseInt(document.getElementById('modalStock').textContent);
+            if (val < 1) val = 1;
+            if (val > maxStock) val = maxStock;
+            input.value = val;
+        }
+
+        function selectThumbnail(el) {
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('modalImage').textContent = el.textContent;
+        }
+
+        function quickAddToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                alert(`${product.name} 已加入购物车！`);
+            }
+        }
+
+        function addToCartFromModal() {
+            if (currentProduct) {
+                alert(`${currentProduct.name} 已加入购物车！`);
+                closeModal('productModal');
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // 点击弹窗外部关闭
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // ========================================
+        // 产品详情页 - 完整页面
+        // ========================================
+
+        // 口味数据
+        const detailFlavors = [
+            { name: '可乐冰', available: true },
+            { name: '绿宝甜瓜', available: true },
+            { name: '葡萄乳酸菌', available: true },
+            { name: '草莓口香糖', available: true },
+            { name: '水蜜桃', available: true },
+            { name: '西瓜冰', available: true },
+            { name: '热情代基里', available: true },
+            { name: '青柠', available: true },
+            { name: '红苹果', available: true },
+            { name: '绿豆冰', available: true },
+            { name: '蓝莓', available: true },
+            { name: '青提', available: true },
+            { name: '冰山薄荷', available: true },
+            { name: '草莓冰淇淋', available: true },
+            { name: '茉莉龙井', available: true },
+            { name: '西柚百香果', available: true }
+        ];
+
+        let detailSelectedFlavor = '可乐冰';
+
+        // 渲染口味选择
+        function renderDetailFlavors() {
+            const grid = document.getElementById('detailFlavorGrid');
+            if (!grid) return;
+            grid.innerHTML = detailFlavors.map((flavor, index) => `
+                <button class="flavor-btn ${!flavor.available ? 'disabled' : ''} ${flavor.name === detailSelectedFlavor ? 'active' : ''}"
+                        onclick="selectDetailFlavor('${flavor.name}', ${index})"
+                        ${!flavor.available ? 'disabled' : ''}>
+                    ${flavor.name}
+                </button>
+            `).join('');
+        }
+
+        // 选择口味
+        function selectDetailFlavor(name, index) {
+            if (!detailFlavors[index].available) return;
+            detailSelectedFlavor = name;
+            document.getElementById('detailSelectedFlavor').textContent = '- ' + name;
+            renderDetailFlavors();
+        }
+
+        // 选择图片
+        function selectDetailImage(thumbnail, src) {
+            if (!thumbnail || !src) return;
+            document.querySelectorAll('.thumbnails-row .thumbnail').forEach(t => t.classList.remove('active'));
+            thumbnail.classList.add('active');
+            const mainImg = document.getElementById('detailMainImg');
+            if (mainImg) mainImg.src = src;
+        }
+
+        // 数量控制
+        function changeDetailQuantity(delta) {
+            const input = document.getElementById('detailQuantityInput');
+            if (!input) return;
+            let val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            if (val > 99) val = 99;
+            input.value = val;
+        }
+
+        // 加入购物车
+        function addToCartDetail() {
+            const qty = document.getElementById('detailQuantityInput')?.value || 1;
+            alert(`已将 ${qty} 件「${detailSelectedFlavor}」加入购物车！`);
+        }
+
+        // 立即购买
+        function buyNowDetail() {
+            const qty = document.getElementById('detailQuantityInput')?.value || 1;
+            alert(`即将购买 ${qty} 件「${detailSelectedFlavor}」，跳转结算页面...`);
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts('homeProductGrid');
+            renderDetailFlavors();
+        });
+    </script>
+</body>
+</html>
